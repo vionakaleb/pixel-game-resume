@@ -1,0 +1,126 @@
+.townmap {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--grass) 0,
+      var(--grass) 16px,
+      var(--grass-dark) 16px,
+      var(--grass-dark) 17px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--grass) 0,
+      var(--grass) 16px,
+      var(--grass-dark) 16px,
+      var(--grass-dark) 17px
+    ),
+    var(--grass);
+  overflow: hidden;
+  transition:
+    transform 0.5s ease-in,
+    filter 0.5s;
+  transform-origin: center;
+}
+
+.townmap.zooming {
+  transform: scale(2.5);
+  filter: brightness(0.6);
+}
+
+.sky-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(180deg, var(--sky) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.7;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.1));
+}
+
+.cloud-1 {
+  top: 10px;
+  left: 40%;
+  animation: float 6s ease-in-out infinite;
+}
+.cloud-2 {
+  top: 30px;
+  left: 75%;
+  animation: float 8s ease-in-out infinite reverse;
+}
+.cloud-3 {
+  top: 20px;
+  left: 20%;
+  animation: float 7s ease-in-out infinite;
+}
+
+.ground-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.deco-0 {
+  font-size: 16px;
+}
+.deco-2,
+.deco-3 {
+  animation: sway 4s ease-in-out infinite;
+}
+
+.paths-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.water-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12%;
+  height: 18%;
+  background: var(--water);
+  border-bottom: 4px solid var(--ink);
+  border-left: 4px solid var(--ink);
+  overflow: hidden;
+}
+
+.water-tile {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 8px,
+    rgba(255, 255, 255, 0.15) 8px,
+    rgba(255, 255, 255, 0.15) 12px
+  );
+  animation: float 3s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .deco {
+    font-size: 11px;
+  }
+  .cloud {
+    font-size: 20px;
+  }
+}

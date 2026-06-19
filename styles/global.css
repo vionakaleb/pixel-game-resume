@@ -1,0 +1,164 @@
+/* Stardew Valley inspired pixel theme */
+:root {
+  /* palette pulled from pelican town vibes */
+  --grass: #7fb069;
+  --grass-dark: #5a8c47;
+  --grass-darker: #3d6b2e;
+  --dirt: #c19a6b;
+  --dirt-dark: #8b6f47;
+  --path: #d4b483;
+  --sky: #b8d8e8;
+  --water: #4a90b8;
+  --wood: #8b5a3c;
+  --wood-light: #c8956d;
+  --roof: #a0522d;
+  --roof-dark: #6b3410;
+  --leaf: #4a7c3a;
+  --leaf-light: #6fa356;
+  --flower-pink: #e89cb8;
+  --flower-yellow: #f4d35e;
+  --night: #2c2c4a;
+  --parchment: #f4e8c1;
+  --parchment-dark: #e8d8a8;
+  --ink: #3d2817;
+  --ink-light: #6b4a2e;
+  --gold: #d4a017;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--grass);
+  line-height: 1.3;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: 'VT323', monospace;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: var(--water);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* pixel border helper using box-shadows */
+.pixel-border {
+  background: var(--parchment);
+  border: 4px solid var(--ink);
+  box-shadow:
+    inset -4px -4px 0 0 var(--parchment-dark),
+    inset 4px 4px 0 0 #fff8e0,
+    4px 4px 0 0 rgba(0,0,0,0.3);
+}
+
+.pixel-button {
+  background: var(--parchment);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  padding: 6px 14px;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  box-shadow:
+    inset -2px -2px 0 0 var(--parchment-dark),
+    inset 2px 2px 0 0 #fff8e0,
+    3px 3px 0 0 rgba(0,0,0,0.3);
+  transition: transform 0.05s;
+}
+
+.pixel-button:hover {
+  background: #fff4cc;
+}
+
+.pixel-button:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset -2px -2px 0 0 var(--parchment-dark),
+    inset 2px 2px 0 0 #fff8e0,
+    1px 1px 0 0 rgba(0,0,0,0.3);
+}
+
+/* scrollbar styled like a wooden frame */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+  border: 2px solid var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wood);
+  border: 2px solid var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wood-light);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes walk {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,42 @@
+.player {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  z-index: 50;
+  pointer-events: none;
+  transition:
+    left 0.05s linear,
+    top 0.05s linear;
+}
+
+.player-sprite {
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35));
+  display: block;
+}
+
+.player.walking .player-sprite {
+  animation: walk 0.25s ease-in-out infinite;
+}
+
+.player-shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+@media (max-width: 768px) {
+  .player {
+    width: 36px;
+    height: 36px;
+  }
+  .player-sprite {
+    width: 36px;
+    height: 36px;
+  }
+}
