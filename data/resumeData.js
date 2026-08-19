@@ -140,7 +140,7 @@ export const resumeData = {
     {
       title: "ATS Resume Profiler",
       description: "ATS Resume and Website Generator, Analyzer, integrated with AI. Helps job seekers test their CV against applicant tracking systems and generate optimized versions.",
-      url: "https://resume-profiler.vercel.app/",
+      url: "https://reesu.netlify.app/",
       technology: ["React", "Vite", "Tailwind"]
     },
     {
