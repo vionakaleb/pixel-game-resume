@@ -138,7 +138,7 @@ export const resumeData = {
   ],
   projects: [
     {
-      title: "ATS Resume Profiler",
+      title: "Reesu - ATS Resume Builder",
       description: "ATS Resume and Website Generator, Analyzer, integrated with AI. Helps job seekers test their CV against applicant tracking systems and generate optimized versions.",
       url: "https://reesu.netlify.app/",
       technology: ["React", "Vite", "Tailwind"]
